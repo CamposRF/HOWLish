@@ -133,6 +133,16 @@ I obviously drifted from that success into the thought of handing Claude the ful
 
 Claude beat HOWLish with a bespoke convolutional recurrent neural network – 3 in fact, that get averaged into one final score - of around 1.29 million parameters (HOWLish has 72 million). It processes the case-study data in ~ 730 seconds, with a recall of 0.99 and a false positive rate of 0.11 - against HOWLish’s 5878 s, 0.81, 1.44, respectively. I did no testing beyond running and checking the case-study data. I predict I will only be able truly test it out when the new sampling season begins next year (May-ish 2027). For now I’ll make it available to whoever wants to use it as HOWLish-E e1.0.0 - ‘E’ of experimental. There is further documentation within the release.
 
+| Release | Events recovered | Clips exported | False positives per hour | Inference time |
+| -- | -- | -- | -- | -- |
+| v1.0.0 | 65 (81%) | 5,519 | 1.44 | 8 h 17 min |
+| v1.0.1 | 65 (81%) | 5,519 | 1.44 | 1 h 38 min |
+| e1.0.0 | 79 (99%) | 504 | 0.11 | 12 min |
+
+<img width="953" height="416" alt="image" src="https://github.com/user-attachments/assets/36cde501-1cfb-4bd8-b85b-362d61e90b27" />
+
+Fig - The event that escaped detection.
+
 I did run into a new issue with HOWLish v1.0.0 this year (2026): deer rut. For the first time I got the chance to sample in an area where red deer is present in Portugal, during rut season, and discovered HOWLish flags every single rut call as a wolf howl. This was expected provided the model was not trained with data containing red deer vocalizations. In practice, HOWLish was producing 4000 – 5000 clips per campaign deployed within deer territory that significantly increased the time I had to spent on quantity control this season...  HOWLish-E seemingly handles this data a little better, turning 5000 clips into 700, but further testing is needed.
 
 In sum, these changes struck me as significant enough to be worthy having them here for anyone to use. There is undoubtedly still progress to be made, that I hope I will get to as soon as I manage to wrap up my PhD. In the meantime, happy howl hunting! Rafael 
