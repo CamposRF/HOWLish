@@ -22,8 +22,11 @@ HOWLish can be downloaded:
 - [here](https://drive.google.com/file/d/1wHqiaWdeGUT0kIDUfsVXIuW46tNc20xE/view?usp=drive_link) for the TensorFlow SavedModel format; 
 - [here](https://drive.google.com/file/d/1zcGcQu3uZna98U8OAzs_buvjUTEKXu8W/view?usp=drive_link) for the frozen graph format; 
 
-#### Note
-During HOWLish's peer revision [Automated detection of wolf howls using audio spectrogram transformers](https://www.nature.com/articles/s41598-025-11413-z) was released.
+## Contents
+- [Detection Pipeline](#detection-pipeline)
+  - [Usage](#usage)
+- [The Nuremberg update - December 2026](#the-nuremberg-update---december-2026)
+- [Credits](#credits)
 
 ## Detection Pipeline
 
