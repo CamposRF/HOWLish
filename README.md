@@ -55,7 +55,7 @@ Here is one way you can deploy HOWLish with python:
 [Youtube guide (MAC OS)](https://www.youtube.com/watch?v=AOrImhGuMBg)    ||   [Youtube guide (Windows)](https://youtu.be/jbUwlCPOsro)
 
 1) Download and install [miniconda](https://www.anaconda.com/docs/getting-started/miniconda/install).
-2) Download our [latest release](https://github.com/CamposRF/HOWLish/releases), the [frozen graph](https://drive.google.com/file/d/1Sdt5TwN-OteMp7fV7ub9G109d-dSo8du/view?usp=sharing), and the [toy dataset](https://drive.google.com/file/d/1uxuWrNfPz-IgfRJ-XIGDpsLe_9ghIzW6/view?usp=drive_link);
+2) Download and extract `HOWLish_v101.zip` from our [v1.0.1 release](https://github.com/CamposRF/HOWLish/releases/tag/v1.0.1), then download the [frozen graph](https://drive.google.com/file/d/1Sdt5TwN-OteMp7fV7ub9G109d-dSo8du/view?usp=sharing) and the [toy dataset](https://drive.google.com/file/d/1uxuWrNfPz-IgfRJ-XIGDpsLe_9ghIzW6/view?usp=drive_link);
 3) Create and activate a conda environment with python installed;
 ```
 conda create -n HOWLish310 python=3.10
@@ -63,27 +63,28 @@ conda create -n HOWLish310 python=3.10
 ```
 conda activate HOWLish310 
 ```
-4) Install the libraries needed to run our scripts, as specified on the `requirements.txt` file;
+4) In the terminal, go to the folder that contains the extracted `pipeline_v101` folder. Install the libraries with these commands.
 ```
+cd pipeline_v101
 pip install -r requirements.txt
 ```
-5) Open the `HOWLish_pipeline.py` script;
-6) Add path to the frozen model model file on line 19;
+5) Open the `HOWLish_pipeline_101.py` script and find the `Settings` section;
+6) Add path to the frozen model file in `path_to_howlish_frozen`;
 ```python
 path_to_howlish_frozen = r"C:\Users\you\Downloads\v100\HOWLish_fg_100.pb" #example
 ```
-7) Add path to input folder on line 22;
+7) Add path to input folder in `source_folder`;
 ```python
 source_folder =  r"C:\Users\you\Downloads\v100\toy_data\input" #example
 ```
-8) Add path to output folder on line 23;
+8) Add path to output folder in `save_folder`;
 ``` python
 save_folder = r"C:\Users\you\Downloads\v100\toy_data\output" #example
 ```
-9) Save the `HOWLish_pipeline.py` script;
-10) Run the `HOWLish_pipeline.py` script;
+9) Save the `HOWLish_pipeline_101.py` script;
+10) Run the `HOWLish_pipeline_101.py` script from the same folder;
 ```
-python HOWLish_pipeline.py
+python HOWLish_pipeline_101.py
 ```
 
 The pipeline assumes the .WAV files to be processed are stored in nested sub-folders inside the input folder directory: 
