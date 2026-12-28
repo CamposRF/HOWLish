@@ -24,7 +24,8 @@ HOWLish can be downloaded:
 
 ## Contents
 - [Detection Pipeline](#detection-pipeline)
-  - [Usage](#usage)
+  - [Usage v1.0.0](#usage-v100)
+  - [Data structure](#data-structure)
 - [The Nuremberg update - December 2026](#the-nuremberg-update---december-2026)
 - [Credits](#credits)
 
@@ -48,14 +49,14 @@ We developed a detection pipeline to deploy HOWLish to field operations. Its cur
 
 We performed a sensitivity analysis to window size (W) and exclusion threshold (T) on the pipeline’s ability to retrieve howling events from the test set (n = 175 howling events), and found W = 3 and T = 0.9 to be optimal operating conditions for our operations.
 
-### Usage
+### Usage v1.0.0
 
-Here is one way you can deploy HOWLish with python: 
+Here is one way you can deploy HOWLish v1.0.0 (the original release) with python: 
 
 [Youtube guide (MAC OS)](https://www.youtube.com/watch?v=AOrImhGuMBg)    ||   [Youtube guide (Windows)](https://youtu.be/jbUwlCPOsro)
 
 1) Download and install [miniconda](https://www.anaconda.com/docs/getting-started/miniconda/install).
-2) Download our [latest release](https://github.com/CamposRF/HOWLish/releases), the [frozen graph](https://drive.google.com/file/d/1Sdt5TwN-OteMp7fV7ub9G109d-dSo8du/view?usp=sharing), and the [toy dataset](https://drive.google.com/file/d/1uxuWrNfPz-IgfRJ-XIGDpsLe_9ghIzW6/view?usp=drive_link);
+2) Download the [v1.0.0 release](https://github.com/CamposRF/HOWLish/releases#release-v1.0.0), the [frozen graph](https://drive.google.com/file/d/1Sdt5TwN-OteMp7fV7ub9G109d-dSo8du/view?usp=sharing), and the [toy dataset](https://drive.google.com/file/d/1uxuWrNfPz-IgfRJ-XIGDpsLe_9ghIzW6/view?usp=drive_link);
 3) Create and activate a conda environment with python installed;
 ```
 conda create -n HOWLish310 python=3.10
@@ -85,6 +86,8 @@ save_folder = r"C:\Users\you\Downloads\v100\toy_data\output" #example
 ```
 python HOWLish_pipeline.py
 ```
+
+### Data structure 
 
 The pipeline assumes the .WAV files to be processed are stored in nested sub-folders inside the input folder directory: 
 
@@ -119,9 +122,11 @@ The log file documents the time needed to process the files inside a given folde
 (original name)_(time in seconds when the clip starts)_(prediction value).wav
 ```
 
-The toy dataset is structured accordingly: in it you will find a input folder with a sub-folder with 2 .WAV files collected in the North of Portugal, and an output folder with a sub-folder with the expected results for those 2 .WAV files (W = 3 and T = 0.90). 
+The toy dataset is structured accordingly: in it you will find a input folder with a sub-folder with 2 .WAV files collected in the North of Portugal, and an output folder with a sub-folder with the expected results for those 2 .WAV files (release v1.0.0, W = 3 and T = 0.90). 
 
-The pipeline assumes by default that input data has a sampling rate of 8000 Hz. You can adjust the short time Fourier transform on `vggish_params.py`. For mode details on how we handled pre-tranformation of input data read [HOWLish: a CNN for automated wolf howl detection](https://zslpublications.onlinelibrary.wiley.com/doi/10.1002/rse2.70024).
+The pipeline assumes by default that input data has a sampling rate of 8000 Hz. You can adjust the short time Fourier transform on `vggish_params.py`. 
+
+For mode details on how we handled pre-tranformation of input data read [HOWLish: a CNN for automated wolf howl detection](https://zslpublications.onlinelibrary.wiley.com/doi/10.1002/rse2.70024).
 
 ## The Nuremberg update - December 2026
 
