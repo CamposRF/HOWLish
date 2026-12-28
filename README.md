@@ -31,7 +31,7 @@ HOWLish can be downloaded:
 
 ## Detection Pipeline
 
-We developed a detection pipeline to deploy HOWLish to field operations. Its current version (1.0.0) has the following flow: 
+We developed a detection pipeline to deploy HOWLish to field operations. Its original version (1.0.0) has the following flow: 
 
 1) Recorded soundscapes (.WAV) get segmented into 0.96s long audio examples and each sample normalized to fall within the range (-1.0, +1.0);
 2) HOWlish predicts whether each example is *not-wolf* or *wolf* (continuous prediction value between 0 and 1, respectively);
@@ -106,7 +106,7 @@ It then creates a mirrored folder structured inside the output folder directory 
 ```
 Output folder/
 ├─ Campaign-1/
-│  ├─ Campaign_1_log.csv  
+│  ├─ Campaign-1_log.csv  
 ├─ Campaign-2/
 │  ├─ example-D_0000_9999.wav
 │  ├─ example-D_0000_9999.wav
@@ -119,12 +119,12 @@ Output folder/
 The log file documents the time needed to process the files inside a given folder and the settings used. Output files are named in the following way: 
 
 ```
-(original name)_(time in seconds when the clip starts)_(prediction value).wav
+(original name)_(time in minutes and seconds (mmss) when the clip starts)_(prediction value).wav
 ```
 
 The toy dataset is structured accordingly: in it you will find a input folder with a sub-folder with 2 .WAV files collected in the North of Portugal, and an output folder with a sub-folder with the expected results for those 2 .WAV files (release v1.0.0, W = 3 and T = 0.90). 
 
-The pipeline assumes by default that input data has a sampling rate of 8000 Hz. You can adjust the short time Fourier transform on `vggish_params.py`. 
+The pipeline assumes by default that input data has a sampling rate of 8000 Hz - v1.0.x converts any sample rate from provided data to 8 kHz and cuts clips at the original rate. You can adjust the short time Fourier transform on `vggish_params.py`. 
 
 For mode details on how we handled pre-tranformation of input data read [HOWLish: a CNN for automated wolf howl detection](https://zslpublications.onlinelibrary.wiley.com/doi/10.1002/rse2.70024).
 
