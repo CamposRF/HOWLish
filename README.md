@@ -1,8 +1,8 @@
 # HOWLish
 
-HOWLish is a pretrained convolutional neuronal network that predicts the presence of wolf howls (*Canis lupus*, Linnaeus 1758) in 8kHz audio data. 
+HOWLish is a pretrained convolutional neural network that predicts the presence of wolf howls (*Canis lupus*, Linnaeus 1758) in 8kHz audio data. 
 
-We developed HOWLish by fine-tuning [VGGish](https://github.com/tensorflow/models/tree/master/research/audioset/vggish) to a dataset of 50,137 hours of soundscapes recorded in the Iberia Peninsula, containing 1014 manually labelled howling events. 
+We developed HOWLish by fine-tuning [VGGish](https://github.com/tensorflow/models/tree/master/research/audioset/vggish) to a dataset of 50,137 hours of soundscapes recorded in the Iberian Peninsula, containing 1014 manually labelled howling events. 
 
 HOWLish classifies short audio snippets (0.96 seconds) regarding the presence of wolf howls. For each snippet it predicts the presence (1) or absence (0) of a wolf howl. 
 
@@ -126,7 +126,7 @@ The toy dataset is structured accordingly: in it you will find a input folder wi
 
 The pipeline assumes by default that input data has a sampling rate of 8000 Hz - v1.0.x converts any sample rate from provided data to 8 kHz and cuts clips at the original rate. You can adjust the short time Fourier transform on `vggish_params.py`. 
 
-For mode details on how we handled pre-tranformation of input data read [HOWLish: a CNN for automated wolf howl detection](https://zslpublications.onlinelibrary.wiley.com/doi/10.1002/rse2.70024).
+For more details on how we handled pre-transformation of input data read [HOWLish: a CNN for automated wolf howl detection](https://zslpublications.onlinelibrary.wiley.com/doi/10.1002/rse2.70024).
 
 ## The Nuremberg update - December 2026
 
@@ -148,7 +148,7 @@ Claude beat HOWLish with a bespoke convolutional recurrent neural network – 3 
 
 Fig - The event that escaped detection.
 
-I did run into a new issue with HOWLish v1.0.0 this year (2026): deer rut. For the first time I got the chance to sample in an area where red deer is present in Portugal, during rut season, and discovered HOWLish flags every single rut call as a wolf howl. This was expected provided the model was not trained with data containing red deer vocalizations. In practice, HOWLish was producing 4000 – 5000 clips per campaign deployed within deer territory that significantly increased the time I had to spent on quantity control this season...  HOWLish-E seemingly handles this data a little better, turning 5000 clips into 700, but further testing is needed.
+I did run into a new issue with HOWLish v1.0.0 this year (2026): deer rut. For the first time I got the chance to sample in an area where red deer is present in Portugal, during rut season, and discovered HOWLish flags every single rut call as a wolf howl. This was expected provided the model was not trained with data containing red deer vocalizations. In practice, HOWLish was producing 4000 – 5000 clips per campaign deployed within deer territory that significantly increased the time I had to spend on quality control this season...  HOWLish-E seemingly handles this data a little better, turning 5000 clips into 700, but further testing is needed.
 
 In sum, these changes struck me as significant enough to be worthy having them here for anyone to use. There is undoubtedly still progress to be made, that I hope I will get to as soon as I manage to wrap up my PhD. In the meantime, happy howl hunting! Rafael 
 
